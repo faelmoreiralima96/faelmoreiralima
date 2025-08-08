@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Último Apontamento - Upload</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <style>
+    main { max-width: 900px; margin: 2rem auto; }
+    .center { text-align:center; }
+  </style>
+</head>
+<body>
+  <main>
+    <h2 class="center">Processar Último Apontamento</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <article role="alert">
+          {% for message in messages %}
+            <p>{{ message }}</p>
+          {% endfor %}
+        </article>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" enctype="multipart/form-data">
+      <fieldset>
+        <label for="file">Selecione o CSV (separado por ponto e vírgula)</label>
+        <input type="file" id="file" name="file" accept=".csv" required>
+      </fieldset>
+      <button type="submit">Enviar e Processar</button>
+    </form>
+
+    <details>
+      <summary>Colunas esperadas</summary>
+      <ul>
+        <li>DT Final</li>
+        <li>Hora Final</li>
+        <li>Ord.Producao</li>
+        <li>Des.Operacao</li>
+        <li>Nome Funcion</li>
+      </ul>
+      <small>O app tenta casar nomes semelhantes automaticamente.</small>
+    </details>
+  </main>
+</body>
+</html>
