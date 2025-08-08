@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resultados - Último Apontamento</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <style>
+    main { max-width: 1100px; margin: 2rem auto; }
+    table { width: 100%; }
+    .actions { display:flex; gap: 1rem; align-items:center; }
+  </style>
+</head>
+<body>
+  <main>
+    <h2>Último Apontamento de Cada Ordem de Produção</h2>
+
+    <div class="actions">
+      <a href="/" role="button" class="secondary">Voltar</a>
+      <a href="/download" role="button">Baixar Excel</a>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          {% for col in columns %}
+          <th>{{ col }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          {% for cell in row %}
+          <td>{{ cell }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h3>Detalhes</h3>
+    <ul>
+      {% for item in details %}
+        <li>
+          <strong>Ordem:</strong> {{ item.ordem_producao }} — 
+          <strong>Operação:</strong> {{ item.operacao }} — 
+          <strong>Funcionário:</strong> {{ item.funcionario }} — 
+          <strong>Data/Hora:</strong> {{ item.data_final }} {{ item.hora_final }}
+        </li>
+      {% endfor %}
+    </ul>
+  </main>
+</body>
+</html>
